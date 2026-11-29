@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Disha V. Reddy — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--ui:#c6c6c6;--dark:#373737;--btn:#8b8b8b;--ink:#222}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#8fd3ff;color:#fff;font-family:VT323,monospace;font-size:20px;overflow:hidden;user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none;cursor:crosshair}
+.hud{position:fixed;z-index:5}
+button,.btn{font-family:VT323,monospace;font-size:21px;cursor:pointer;background:var(--btn);color:#fff;border:2px solid #000;border-top-color:#c6c6c6;border-left-color:#c6c6c6;padding:3px 12px;text-shadow:2px 2px 0 var(--dark);text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#a5a5ff}
+#brand{top:14px;left:16px;pointer-events:none;font-family:'Press Start 2P',monospace;font-size:11px;text-shadow:3px 3px 0 #000;line-height:1.6}
+#brand span{font-family:VT323,monospace;font-size:19px;text-shadow:2px 2px 0 #000}
+#nav{top:12px;right:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:72vw}
+#guide{bottom:12px;left:16px;font-size:18px;text-shadow:2px 2px 0 #000;pointer-events:none}
+#tools{bottom:10px;right:12px;display:flex;gap:6px}
+#hot{bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:4px;pointer-events:none}
+.slot{width:46px;height:46px;border:3px solid #373737;position:relative;opacity:.9}
+.slot.sel{border-color:#fff;transform:translateY(-4px)}
+.slot.empty{opacity:.35}
+.slot small{position:absolute;top:1px;left:3px;font-size:14px;text-shadow:1px 1px 0 #000}
+.slot b{position:absolute;bottom:0;right:3px;font-size:18px;text-shadow:2px 2px 0 #000}
+#cross{top:50%;left:50%;transform:translate(-50%,-50%);font-size:26px;text-shadow:0 0 2px #000,1px 1px 0 #000;pointer-events:none}
+#prompt{bottom:110px;left:50%;transform:translateX(-50%);background:#000a;border:2px solid #000;padding:6px 14px;font-size:22px;white-space:nowrap;pointer-events:none}
+#toast{top:64px;left:50%;transform:translateX(-50%);background:#1a0f2ecc;border:3px solid #a060ff;padding:10px 18px;text-align:center;font-size:20px;pointer-events:none;min-width:280px}
+#toast b{font-family:'Press Start 2P',monospace;font-size:11px;color:#e7c6ff}
+#joy{position:fixed;left:20px;bottom:20px;width:130px;height:130px;border-radius:50%;background:#0005;border:3px solid #000;z-index:6;touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;background:#c6c6c6;border:3px solid #000}
+#tbtn{position:fixed;right:16px;bottom:96px;display:flex;flex-direction:column;gap:8px;z-index:6}
+#tbtn button{width:72px;height:54px;padding:0}
+#panel{position:fixed;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);width:min(580px,94vw);max-height:82vh;overflow:auto;background:var(--ui);color:var(--ink);border:4px solid;border-color:#fff #373737 #373737 #fff;box-shadow:inset -4px -4px 0 #8b8b8b,0 0 0 4px #000;padding:20px 24px;font-size:21px}
+#close{position:absolute;top:6px;right:6px;padding:0 9px;font-size:20px}
+#panel h2{font-family:'Press Start 2P',monospace;font-size:15px;line-height:1.6;margin:0 0 8px}
+#panel h3{font-family:'Press Start 2P',monospace;font-size:11px;color:#2e7d32;margin:20px 0 8px;line-height:1.6}
+#panel p{line-height:1.35;margin:8px 0}
+.sub{color:#7a3e9d!important}
+.proj{border-top:3px solid #8b8b8b;padding-top:14px;margin-top:14px}
+.num{font-family:'Press Start 2P',monospace;font-size:9px;color:#555}
+ul{padding-left:20px;margin:6px 0;line-height:1.3;font-size:20px}
+.tech{color:#555!important;font-size:19px!important}
+.btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.btn.off{opacity:.5;cursor:default}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#b0b0b0;border:3px solid;border-color:#fff #555 #555 #fff;padding:10px}
+.card h4{font-family:'Press Start 2P',monospace;font-size:10px;margin:0 0 8px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{background:#8b8b8b;border:2px solid #373737;padding:1px 6px;font-size:18px;color:#fff;text-shadow:1px 1px 0 #000}
+.row{display:block;padding:8px 10px;background:#8b8b8b;border:2px solid #373737;margin:8px 0;color:#fff;text-decoration:none;text-shadow:2px 2px 0 #000}
+.row:hover{background:#a5a5ff}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.soc{display:flex;align-items:center;gap:8px;background:#8b8b8b;border:2px solid #373737;padding:6px 12px;color:#fff;text-decoration:none;text-shadow:2px 2px 0 #000}
+.soc:hover{background:#a5a5ff}
+.soc svg{width:28px;height:28px}
+#fallback{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;background:var(--ui);color:var(--ink);padding:16px;border:4px solid #373737}
+.nofx #fallback{display:block}
+.nofx #c{display:none}
+@media (pointer:coarse){#guide{display:none}}
+@media (max-width:700px){#brand span{display:none}.grid{grid-template-columns:1fr}#hot{bottom:90px}.slot{width:34px;height:34px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="hud" id="brand">DISHA V. REDDY<br><span>Computer Science · Developer · AI Enthusiast</span></div>
+<nav class="hud" id="nav">
+  <button data-open="about">About</button>
+  <button data-open="projects">Projects</button>
+  <button data-open="skills">Skills</button>
+  <button data-open="achievements">Achievements</button>
+  <button data-open="contact">Contact</button>
+  <button id="invBtn">Crafting [I]</button>
+</nav>
+<div class="hud" id="cross">+</div>
+<div class="hud" id="hot"></div>
+<div class="hud" id="guide">WASD move · Space jump · Shift sprint · Hold LMB mine / hit pigs · RMB place · 1-9 select · Q cut planks · E interact · I craft</div>
+<div class="hud" id="tools"><button id="snd">Sound off</button><button id="rst">Reset camera</button><button id="respawn">Respawn</button></div>
+<div class="hud" id="prompt" hidden></div>
+<div class="hud" id="toast" hidden></div>
+<div id="joy" hidden><div id="knob"></div></div>
+<div id="tbtn" hidden>
+  <button id="tJump">Jump</button>
+  <button id="tMine">Mine</button>
+  <button id="tPlace">Place</button>
+  <button id="tE">E</button>
+</div>
+<div id="panel" role="dialog" hidden><button id="close" aria-label="Close">X</button><div id="pbody"></div></div>
+<div id="fallback">3D view is unavailable on this device.<br>Everything is still available from the menu.</div>
+
+<script>
+/* ---------- CONFIG: fill in before publishing ---------- */
+const CONFIG = {
+  email: "",     // e.g. "you@example.com"
+  linkedin: "https://www.linkedin.com/in/dishavreddy/",
+  x: "https://x.com/DishaVRedd63091",
+  github: "https://github.com/dishavreddy"
+};
+
+const PROJECTS = [
+  {n:"01",t:"VERA",s:"AI-Powered Voice Mock Interviewer",
+   d:"An AI interview preparation app that generates personalized questions from a résumé and runs voice-based mock interviews.",
+   f:["Resume upload and parsing","Skill and project extraction","Personalized interview question generation","Conceptual and technical follow-up questions","Voice-based interview interaction","AI-generated feedback and evaluation","Personalized improvement suggestions"],
+   tech:"JavaScript · Node.js · Groq API · Web Speech API", a:"Hackathon-winning project.", demo:"", gh:""},
+  {n:"02",t:"SKINAI",s:"Personalized Skincare Insights",
+   d:"A web app that analyzes facial images with image processing to give basic skin insights and personalized skincare suggestions.",
+   f:["Facial image upload","Image analysis using Python and OpenCV","Pixel-level image processing","Basic skin concern analysis","Rule-based recommendations","Personalized skincare insights"],
+   tech:"Python · OpenCV · Web Development · API Integration", demo:"", gh:""}
+];
+
+const SKILLS = {
+  "Programming":["C","C++","Python","JavaScript"],
+  "Frontend":["HTML5","CSS3","JavaScript"],
+  "Backend":["Node.js","REST APIs","Authentication"],
+  "Databases":["MongoDB","SQL"],
+  "AI & APIs":["Groq API","Gemini API","LLM Integration","Prompt Engineering"],
+  "Tools":["Git","GitHub","VS Code","Vercel"]
+};
+
+// Zone cells are integer block coordinates; the zone's center is at (x+0.5, z+0.5).
+const ZONES = [
+  {id:"about",label:"ABOUT",x:-12,z:-8},
+  {id:"projects",label:"PROJECTS",x:12,z:-8},
+  {id:"skills",label:"SKILLS",x:-12,z:10},
+  {id:"achievements",label:"ACHIEVEMENTS",x:12,z:10},
+  {id:"contact",label:"CONTACT",x:0,z:16}
+];
+const ZTOAST = {
+  about:["Hello, World!","Learn about Disha V. Reddy"],
+  projects:["Projects","Vera and SkinAI"],
+  skills:["Skills","Programming, frontend, backend, AI and tools"],
+  achievements:["Advancement Made!","Hackathon winner: Vera"],
+  contact:["Contact","GitHub, email and LinkedIn"]
+};
+
+const HOT = ["planks","cobble","stone","dirt","log","leaves","books","lantern","gold"];
+const INV = {planks:16,cobble:16,stone:8,dirt:8,log:8,leaves:0,books:0,lantern:0,gold:0,iron:0,chest:0,grass:0,porkchop:0};
+const NAME = {planks:"Planks",cobble:"Cobblestone",stone:"Stone",dirt:"Dirt",log:"Oak Log",leaves:"Leaves",books:"Bookshelf",lantern:"Lantern",gold:"Gold Block",iron:"Iron Block",chest:"Chest",grass:"Grass",porkchop:"Raw Porkchop"};
+const COL = {planks:"#b08451",cobble:"#7d7d7d",stone:"#8a8a8a",dirt:"#8b5a2b",log:"#6b4a2e",leaves:"#2f7a2a",books:"#8b1e2a",lantern:"#ffd45a",gold:"#f5d64a"};
+const HARD = {leaves:.2,dirt:.4,grass:.4,lantern:.4,planks:.6,books:.6,gold:.7,chest:.6,log:.8,stone:.9,cobble:.9,iron:1.2};
+const RECIPES = [
+  {label:"4 Planks ← 1 Oak Log", need:{log:1}, out:"planks", n:4},
+  {label:"Bookshelf ← 6 Planks", need:{planks:6}, out:"books", n:1},
+  {label:"Lantern ← Gold + Stone", need:{gold:1,stone:1}, out:"lantern", n:1}
+];
+
+const CONTENT = {
+  about: `<h2>Disha V. Reddy</h2>
+    <p class="sub">Computer Science Student | Developer | AI Enthusiast</p>
+    <p>I'm a Computer Science engineering student passionate about building practical software applications, full-stack development, and AI-powered tools. I enjoy turning ideas into functional products, working with APIs, building backend systems, and exploring how AI can solve real-world problems.</p>
+    <p>I'm constantly learning, building projects, experimenting with new technologies, and improving my problem-solving skills.</p>
+    <h3>EDUCATION</h3>
+    <p>Bachelor of Engineering — Computer Science &amp; Engineering<br>Bangalore Institute of Technology · 2024–2028</p>`,
+
+  projects: `<h2>Projects</h2>` + PROJECTS.map(p => `<article class="proj">
+    <span class="num">PROJECT ${p.n}</span>
+    <h2 style="margin-top:6px">${p.t}</h2>
+    <p class="sub">${p.s}</p>
+    <p>${p.d}</p>
+    <ul>${p.f.map(x => `<li>${x}</li>`).join("")}</ul>
+    ${p.a ? `<p><b>Achievement:</b> ${p.a}</p>` : ""}
+    <p class="tech">${p.tech}</p>
+    <div class="btns">${btn(p.demo,"Live Demo")}${btn(p.gh,"GitHub")}</div>
+  </article>`).join(""),
+
+  skills: `<h2>Skills</h2><div class="grid">${Object.entries(SKILLS).map(([k,v]) =>
+    `<div class="card"><h4>${k}</h4><div class="chips">${v.map(s => `<span class="chip">${s}</span>`).join("")}</div></div>`
+  ).join("")}</div>`,
+
+  achievements: `<h2>Achievements</h2>
+    <div class="card" style="margin-top:12px;border-left:6px solid #f5b800">
+      <h4>HACKATHON</h4>
+      <p style="margin:0">Developed Vera, an AI-powered voice mock interview platform, which won a hackathon.</p>
+    </div>`,
+
+  contact: `<h2>Let's Connect</h2>
+    <p>I'm always open to opportunities, collaborations, interesting projects, and connecting with people who love building things.</p>
+    <div class="socials">
+      ${CONFIG.linkedin ? `<a class="soc" href="${CONFIG.linkedin}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="3" fill="#0a66c2"/><text x="12" y="17" text-anchor="middle" font-size="12" font-weight="bold" font-family="Arial" fill="#fff">in</text></svg><span>LinkedIn</span></a>` : ""}
+      ${CONFIG.x ? `<a class="soc" href="${CONFIG.x}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="3" fill="#000"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="bold" font-family="Arial" fill="#fff">X</text></svg><span>X</span></a>` : ""}
+      <a class="soc" href="${CONFIG.github}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="3" fill="#24292f"/><text x="12" y="16" text-anchor="middle" font-size="9" font-weight="bold" font-family="Arial" fill="#fff">GH</text></svg><span>GitHub</span></a>
+      ${CONFIG.email ? `<a class="soc" href="mailto:${CONFIG.email}"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="3" fill="#d93025"/><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="bold" font-family="Arial" fill="#fff">@</text></svg><span>Email</span></a>` : ""}
+    </div>`,
+
+  inv: () => `<h2>Crafting</h2>` + RECIPES.map((r,n) =>
+    `<p><button onclick="craft(${n})">Craft</button> ${r.label}</p>`).join("") +
+    `<h3>INVENTORY</h3><div class="grid">` + Object.keys(NAME).filter(t => INV[t]).map(t =>
+    `<div class="card"><b>${NAME[t]}</b> × ${INV[t]}</div>`).join("") + `</div>`
+};
+function btn(url,label){ return url ? `<a class="btn" href="${url}" target="_blank" rel="noopener">${label}</a>` : `<span class="btn off">${label} · link pending</span>`; }
+
+/* ---------- State & input ---------- */
+const $ = s => document.querySelector(s);
+const keys = {};
+const ST = {yaw:0, pitch:.4, dist:6.5, panel:null, joy:{x:0,y:0}, drag:null, phase:0, blinkAt:2, blinkEnd:0,
+            sound:false, lc:false, vy:0, ground:true, lmb:false, jumpReq:false, mkey:null, mprog:0,
+            time:0, visited:new Set(), sel:0};
+const TOUCH = matchMedia("(pointer:coarse)").matches;
+const k = c => keys[c] ? 1 : 0;
+const DAY = 600; // seconds per full day/night cycle
+
+let renderer = null, scene, cam, hero, legL, legR, armL, armR, head, faceMat, faceOpen, faceClosed, fly;
+let amb, sunL, sunM, moonM, crack, worldG = null, pigs = [];
+const VOX = new Map(); // "i,j,k" -> [i,j,k,type]
+const cellKey = (i,j,k) => i + "," + j + "," + k;
+const solid = (i,j,k) => VOX.has(cellKey(i,j,k));
+
+/* Heightmap & body collision on the voxel grid (cell (i,j,k) spans [i,i+1]x[j,j+1]x[k,k+1]) */
+function topAt(x,z,y){
+  const i = Math.floor(x), kk = Math.floor(z);
+  for (let j = 30; j >= -2; j--) if (solid(i,j,kk) && j+1 <= y+0.6) return j+1;
+  return -999;
+}
+function bodyHit(x,z,y){
+  const i = Math.floor(x), kk = Math.floor(z);
+  for (let j = Math.floor(y+0.6); j <= Math.floor(y+1.79); j++) if (solid(i,j,kk)) return true;
+  return false;
+}
+function blocked(x,z,y){
+  for (const dx of [-.3,.3]) for (const dz of [-.3,.3]) if (bodyHit(x+dx,z+dz,y)) return true;
+  return false;
+}
+
+function openPanel(id){
+  if (document.pointerLockElement) document.exitPointerLock();
+  ST.panel = id; ST.lmb = false; ST.drag = null; for (const c in keys) keys[c] = false;
+  $("#pbody").innerHTML = typeof CONTENT[id] === "function" ? CONTENT[id]() : CONTENT[id];
+  $("#panel").hidden = false; $("#prompt").hidden = true;
+}
+function closePanel(){ ST.panel = null; $("#panel").hidden = true; }
+function nearZone(){
+  if (!hero) return null;
+  let best = null, bd = 3.2;
+  for (const z of ZONES){
+    const d = Math.hypot(hero.position.x - (z.x+.5), hero.position.z - (z.z+.5));
+    if (d < bd){ bd = d; best = z; }
+  }
+  return best;
+}
+function interact(){ if (!ST.panel){ const z = nearZone(); if (z) openPanel(z.id); } }
+
+function renderHUD(){
+  $("#hot").innerHTML = HOT.map((t,i) =>
+    `<div class="slot${i===ST.sel?' sel':''}${INV[t]?'':' empty'}" style="background:${COL[t]}" title="${NAME[t]}"><small>${i+1}</small><b>${INV[t]}</b></div>`).join("");
+}
+function cutPlanks(){
+  if (ST.panel) return;
+  if (!INV.log) return toast("No logs", "Break an oak log first");
+  INV.log--; INV.planks += 4; SFX.chop(); renderHUD();
+  toast("Planks cut", "1 Oak Log → 4 Planks");
+}
+function craft(n){
+  const r = RECIPES[n];
+  if (Object.entries(r.need).some(([t,c]) => INV[t] < c)) return toast("Missing items", r.label);
+  for (const [t,c] of Object.entries(r.need)) INV[t] -= c;
+  INV[r.out] += r.n; renderHUD();
+  if (ST.panel === "inv") $("#pbody").innerHTML = CONTENT.inv();
+}
+function toast(a,b){
+  const t = $("#toast"); t.innerHTML = `<b>${a}</b><br>${b}`; t.hidden = false;
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 4000);
+}
+
+addEventListener("keydown", e => {
+  if (["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code)) e.preventDefault();
+  keys[e.code] = true;
+  if (e.code === "KeyE") interact();
+  if (e.code === "KeyQ") cutPlanks();
+  if (e.code === "KeyI") { if (ST.panel === "inv") closePanel(); else if (!ST.panel) openPanel("inv"); }
+  if (e.code === "Escape") closePanel();
+  if (/^Digit[1-9]$/.test(e.code)){ ST.sel = +e.code.slice(5) - 1; renderHUD(); }
+});
+addEventListener("keyup", e => keys[e.code] = false);
+addEventListener("wheel", e => { if (!ST.panel){ ST.sel = (ST.sel + (e.deltaY > 0 ? 1 : 8)) % 9; renderHUD(); } }, {passive:true});
+$("#close").onclick = closePanel;
+$("#ebtn") && ($("#ebtn").onclick = interact);
+$("#tE").onclick = interact;
+$("#invBtn").onclick = () => ST.panel === "inv" ? closePanel() : openPanel("inv");
+document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openPanel(b.dataset.open));
+$("#rst").onclick = () => { ST.yaw = 0; ST.pitch = .4; ST.dist = innerWidth < 700 ? 8 : 6.5; };
+$("#respawn").onclick = () => {
+  if (!hero) return;
+  hero.position.set(.5, 0, .5); hero.rotation.y = 0; ST.vy = 0;
+  ST.yaw = 0; ST.pitch = .4; ST.dist = innerWidth < 700 ? 8 : 6.5;
+  toast("Respawned", "Back at the spawn point");
+};
+$("#tJump").onclick = () => ST.jumpReq = true;
+$("#tPlace").onclick = () => placeBlock();
+const tMine = $("#tMine");
+tMine.addEventListener("pointerdown", () => ST.lmb = true);
+addEventListener("pointerup", () => ST.lmb = false);
+
+/* Audio: Minecraft-style sounds synthesized in the browser, plus a soft ambient drone */
+let actx = null, master = null, sfxBus = null, NB = null;
+function ac(){
+  if (actx) return actx;
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+  master = actx.createGain(); master.gain.value = 0; master.connect(actx.destination);
+  sfxBus = actx.createGain(); sfxBus.gain.value = .6; sfxBus.connect(master);
+  const dg = actx.createGain(); dg.gain.value = .12; dg.connect(master);
+  const f = actx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 380; f.connect(dg);
+  [[55,.5],[82.4,.3],[110,.15]].forEach(([hz,amp]) => {
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.frequency.value = hz; g.gain.value = amp * .5;
+    o.connect(g); g.connect(f); o.start();
+  });
+  NB = actx.createBuffer(1, actx.sampleRate * .3, actx.sampleRate);
+  const d = NB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random()*2 - 1;
+  return actx;
+}
+function noise(dur, freq, vol, type = "bandpass"){
+  if (!ST.sound) return;
+  ac(); const t = actx.currentTime;
+  const s = actx.createBufferSource(); s.buffer = NB;
+  const f = actx.createBiquadFilter(); f.type = type; f.frequency.value = freq;
+  const g = actx.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  s.connect(f); f.connect(g); g.connect(sfxBus); s.start(t); s.stop(t + dur);
+}
+function tone(f0, f1, dur, vol, type = "square"){
+  if (!ST.sound) return;
+  ac(); const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  o.connect(g); g.connect(sfxBus); o.start(t); o.stop(t + dur);
+}
+const SFX = {
+  step(){ noise(.07, 700, .2, "lowpass"); },
+  dig(t){ noise(.14, 300 + (HARD[t] || .6) * 1000, .35); },
+  place(){ tone(210, 150, .08, .3); noise(.05, 1200, .15); },
+  jump(){ tone(300, 520, .12, .12, "triangle"); },
+  pigHurt(){ tone(700, 350, .25, .3, "sawtooth"); noise(.15, 800, .2); },
+  pigDie(){ tone(420, 110, .5, .35, "sawtooth"); noise(.3, 600, .3, "lowpass"); },
+  chop(){ noise(.1, 1500, .4); tone(180, 120, .1, .25); },
+  pop(){ tone(900, 1100, .06, .15, "triangle"); },
+  chime(){ tone(880, 880, .15, .25, "triangle"); setTimeout(() => tone(1320, 1320, .35, .25, "triangle"), 150); }
+};
+$("#snd").onclick = () => {
+  ac(); ST.sound = !ST.sound; actx.resume();
+  master.gain.setTargetAtTime(ST.sound ? .7 : 0, actx.currentTime, .1);
+  $("#snd").textContent = ST.sound ? "Sound on" : "Sound off";
+  if (ST.sound) SFX.pop();
+};
+
+/* Touch joystick */
+const joy = $("#joy"), knob = $("#knob"); let jid = null;
+function joyMove(e){
+  const r = joy.getBoundingClientRect(), R = r.width / 2;
+  let dx = e.clientX - (r.left + R), dy = e.clientY - (r.top + R);
+  const m = Math.hypot(dx, dy); if (m > R){ dx *= R / m; dy *= R / m; }
+  ST.joy = {x: dx / R, y: -dy / R};
+  knob.style.transform = `translate(${dx}px,${dy}px)`;
+}
+joy.addEventListener("pointerdown", e => { jid = e.pointerId; joy.setPointerCapture(e.pointerId); joyMove(e); e.stopPropagation(); });
+joy.addEventListener("pointermove", e => { if (e.pointerId === jid) joyMove(e); });
+const joyEnd = e => { if (e.pointerId === jid){ jid = null; ST.joy = {x:0,y:0}; knob.style.transform = ""; } };
+joy.addEventListener("pointerup", joyEnd);
+joy.addEventListener("pointercancel", joyEnd);
+if (TOUCH){ joy.hidden = false; $("#tbtn").hidden = false; }
+
+/* ---------- Ray, mining, placing ---------- */
+function ray(){
+  const e = hero.position, ex = e.x, ey = e.y + 1.5, ez = e.z;
+  const cp = Math.cos(ST.pitch), sp = Math.sin(ST.pitch);
+  const fx = -Math.sin(ST.yaw)*cp, fy = -sp, fz = -Math.cos(ST.yaw)*cp;
+  let prev = null;
+  for (let t = .5; t < 6; t += .05){
+    const i = Math.floor(ex+fx*t), j = Math.floor(ey+fy*t), kk = Math.floor(ez+fz*t);
+    if (solid(i,j,kk)) return {hit:[i,j,kk], place:prev};
+    prev = [i,j,kk];
+  }
+  return null;
+}
+function playerOverlaps(c){
+  const p = hero.position;
+  return c[0] >= Math.floor(p.x-.3) && c[0] <= Math.floor(p.x+.3) &&
+         c[2] >= Math.floor(p.z-.3) && c[2] <= Math.floor(p.z+.3) &&
+         c[1] >= Math.floor(p.y) && c[1] <= Math.floor(p.y+1.79);
+}
+function breakBlock(c){
+  const key = cellKey(...c), t = VOX.get(key)[3];
+  VOX.delete(key);
+  SFX.dig(t);
+  const drop = t === "grass" ? "dirt" : t;
+  INV[drop] = (INV[drop] || 0) + 1;
+  rebuild(); renderHUD();
+}
+function placeBlock(){
+  if (!hero || ST.panel) return;
+  const r = ray(); if (!r || !r.place) return;
+  const t = HOT[ST.sel];
+  if (!INV[t] || playerOverlaps(r.place)) return;
+  VOX.set(cellKey(...r.place), [...r.place, t]);
+  INV[t]--; rebuild(); renderHUD(); SFX.place();
+}
+
+/* Rebuild the voxel world as instanced meshes grouped by block type */
+let TMAT = {};
+function rebuild(){
+  if (worldG) scene.remove(worldG);
+  worldG = new THREE.Group(); scene.add(worldG);
+  const by = {};
+  for (const v of VOX.values()) (by[v[3]] || (by[v[3]] = [])).push(v);
+  const BOX = rebuild.box || (rebuild.box = new THREE.BoxGeometry(1,1,1));
+  const m = new THREE.Matrix4();
+  for (const t in by){
+    const list = by[t];
+    const im = new THREE.InstancedMesh(BOX, TMAT[t], list.length);
+    im.frustumCulled = false;
+    list.forEach((v,n) => { m.makeTranslation(v[0]+.5, v[1]+.5, v[2]+.5); im.setMatrixAt(n, m); });
+    im.instanceMatrix.needsUpdate = true;
+    worldG.add(im);
+  }
+}
+
+/* ---------- Minecraft-style world ---------- */
+function init3D(){
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color("#8fd3ff");
+  scene.fog = new THREE.Fog("#8fd3ff", 30, 75);
+  cam = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, .1, 220);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  amb = new THREE.AmbientLight(0xffffff, .6); scene.add(amb);
+  sunL = new THREE.DirectionalLight(0xffffff, .6); scene.add(sunL);
+  sunM = new THREE.Mesh(new THREE.SphereGeometry(4,16,12), new THREE.MeshBasicMaterial({color:"#fff3a0", fog:false}));
+  moonM = new THREE.Mesh(new THREE.SphereGeometry(3,16,12), new THREE.MeshBasicMaterial({color:"#dfe8ff", fog:false}));
+  scene.add(sunM, moonM);
+
+  // Pixel textures
+  const N = (x,y,s=0) => { const v = Math.sin(x*12.9898 + y*78.233 + s*37.7)*43758.5453; return v - Math.floor(v); };
+  const P = (a,x,y,s) => a[Math.floor(N(x,y,s)*a.length)];
+  const canvasTex = (w,h,draw) => {
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    draw(c.getContext("2d"), w, h);
+    const t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter; return t;
+  };
+  const tex = (f, n=16) => canvasTex(n, n, (g) => {
+    for (let y=0;y<n;y++) for (let x=0;x<n;x++){ g.fillStyle = f(x,y,n); g.fillRect(x,y,1,1); }
+  });
+  const solidT = c => tex(() => c);
+  const mt = t => t.m || (t.m = new THREE.MeshLambertMaterial({map:t}));
+  const mg = t => t.g || (t.g = new THREE.MeshLambertMaterial({map:t, emissive:0xffffff, emissiveMap:t, emissiveIntensity:.7}));
+  const T = {
+    grass: tex((x,y)=>P(["#5d9b34","#4f8a2b","#6aa83d"],x,y,1)),
+    dirt: tex((x,y)=>P(["#8b5a2b","#7a4e24","#94643a"],x,y,2)),
+    stone: tex((x,y)=>P(["#7d7d7d","#707070","#8a8a8a"],x,y,3)),
+    cobble: tex((x,y)=>(x%4===0||y%4===0)?"#4f4f4f":P(["#7d7d7d","#737373"],x,y,4)),
+    planks: tex((x,y)=>(y%4===0)?"#7a532a":P(["#b08451","#a57a48"],x,y,5)),
+    log: tex((x,y)=>(x%5===0)?"#4a3320":P(["#6b4a2e","#7a5536"],x,y,6)),
+    rings: tex((x,y,n)=>Math.min(x,n-1-x,y,n-1-y)%3===0?"#a07c4c":"#6b4a2e"),
+    leaves: tex((x,y)=>P(["#2f7a2a","#3a8a33","#276b22"],x,y,7)),
+    gold: tex((x,y)=>P(["#f5d64a","#e8c23c","#fbe36b"],x,y,8)),
+    iron: tex((x,y)=>P(["#d8d8d8","#c4c4c4"],x,y,9)),
+    books: tex((x,y)=>(y%8<2)?"#b08451":P(["#8b1e2a","#2a5c9a","#2d7a3a","#c9a227"],x,y+Math.floor(x/3),10)),
+    chest: tex((x,y)=>(y===0||y===15||x===0||x===15)?"#5a3a1c":"#9a6a3a"),
+    hair: tex((x,y)=>P(["#4a2c1a","#5b3620","#3e2414"],x,y,11)),
+    skin: tex((x,y)=>P(["#f1c6a0","#e8b890"],x,y,12)),
+    shirt: tex((x,y)=>P(["#ff8fc0","#f27aae"],x,y,13)),
+    skirt: tex((x,y)=>P(["#b04fa0","#9c4592"],x,y,14)),
+    pants: tex((x,y)=>P(["#3b2f5c","#342a52"],x,y,15)),
+    boots: tex((x,y)=>P(["#4a3a7a","#3d2f66"],x,y,16))
+  };
+
+  // Block type materials
+  const pl = mt(T.planks), dt = mt(T.dirt), gr = mt(T.grass);
+  TMAT = {
+    grass: [dt, dt, gr, dt, dt, dt],
+    dirt: dt, stone: mt(T.stone), cobble: mt(T.cobble), planks: pl,
+    log: [mt(T.log), mt(T.log), mt(T.rings), mt(T.rings), mt(T.log), mt(T.log)],
+    leaves: mt(T.leaves), gold: mt(T.gold), iron: mt(T.iron),
+    books: [mt(T.books), mt(T.books), pl, pl, mt(T.books), mt(T.books)],
+    chest: mt(T.chest), lantern: mg(T.gold)
+  };
+
+  // Ground and paths
+  const key2 = (x,z) => x + "," + z;
+  const pathSet = new Set();
+  for (const z of ZONES){
+    const n = Math.max(Math.abs(z.x), Math.abs(z.z)) * 2;
+    for (let i = 0; i <= n; i++) pathSet.add(key2(Math.round(z.x*i/n), Math.round(z.z*i/n)));
+  }
+  for (let dx=-2; dx<=2; dx++) for (let dz=-2; dz<=2; dz++) if (dx*dx+dz*dz <= 4) pathSet.add(key2(dx,dz));
+  for (let i=-20; i<20; i++) for (let kk=-20; kk<20; kk++)
+    VOX.set(cellKey(i,-1,kk), [i,-1,kk, pathSet.has(key2(i,kk)) ? "cobble" : "grass"]);
+
+  // Zone structures (blocks are breakable and solid)
+  const put = (z, dx, dy, dz, type) => VOX.set(cellKey(z.x+dx, dy, z.z+dz), [z.x+dx, dy, z.z+dz, type]);
+  const Z = id => ZONES.find(z => z.id === id);
+  const A = Z("about");
+  for (const dx of [-2,-1,0]) for (const dy of [0,1]) put(A, dx, dy, 0, "books");
+  put(A, 1, 0, 0, "lantern"); put(A, 2, 0, 0, "planks");
+  const P1 = Z("projects");
+  for (const dx of [-2,0]) for (const dy of [0,1]) put(P1, dx, dy, 0, "log");
+  const S = Z("skills");
+  for (let dx=-2; dx<=2; dx++) for (let dy=0; dy<=2; dy++) put(S, dx, dy, 0, "stone");
+  const Ac = Z("achievements");
+  put(Ac, 0, 0, 0, "planks"); put(Ac, -1, 0, -1, "gold"); put(Ac, 1, 0, 1, "gold");
+  const C = Z("contact");
+  put(C, 0, 0, 0, "chest"); put(C, 2, 0, 0, "log"); put(C, 2, 1, 0, "log");
+
+  // Trees
+  let seed = 7; const rnd = () => (seed = (seed*9301 + 49297) % 233280) / 233280;
+  let placed = 0;
+  for (let i = 0; i < 300 && placed < 45; i++){
+    const x = Math.floor(rnd()*36) - 18, zc = Math.floor(rnd()*36) - 18;
+    if (pathSet.has(key2(x,zc)) || Math.hypot(x,zc) < 5) continue;
+    if (ZONES.some(zn => Math.hypot(x-zn.x, zc-zn.z) < 4.5)) continue;
+    for (let j = 0; j < 3; j++) VOX.set(cellKey(x,j,zc), [x,j,zc,"log"]);
+    for (let dx=-1; dx<=1; dx++) for (let dz=-1; dz<=1; dz++){
+      for (const j of [3,4]) if (!(dx===0 && dz===0 && j===3)) VOX.set(cellKey(x+dx,j,zc+dz), [x+dx,j,zc+dz,"leaves"]);
+    }
+    VOX.set(cellKey(x,5,zc), [x,5,zc,"leaves"]);
+    placed++;
+  }
+
+  // Decor: signs, item frames, lectern, pigs, fireflies
+  const decorMat = (c) => new THREE.MeshLambertMaterial({color:c});
+  const signTex = lines => canvasTex(128, 64, (g,w,h) => {
+    g.fillStyle = "#c79a5f"; g.fillRect(0,0,w,h);
+    g.strokeStyle = "#7a4e2a"; g.lineWidth = 4; g.strokeRect(2,2,w-4,h-4);
+    g.fillStyle = "#1a1208"; g.font = "bold 14px monospace"; g.textAlign = "center";
+    lines.forEach((ln,i) => g.fillText(ln, w/2, 18 + i*16));
+  });
+  const addSign = (x, y, z, lines) => {
+    const face = new THREE.MeshLambertMaterial({map: signTex(lines)});
+    const board = new THREE.Mesh(new THREE.BoxGeometry(1.2,.6,.12), [pl,pl,pl,pl,face,pl]);
+    board.position.set(x, y, z);
+    board.rotation.y = Math.atan2(-x, -z); // face the plaza
+    scene.add(board);
+  };
+  addSign(P1.x-2+.5, 2.5, P1.z+.5, ["VERA","AI Voice","Interviewer"]);
+  addSign(P1.x+.5, 2.5, P1.z+.5, ["SKINAI","Skin","Insights"]);
+  addSign(C.x+2.5, 1.9, C.z+.5, ["CONTACT","GitHub","Email","LinkedIn"]);
+
+  // Skills: item frames on the plaza side of the stone wall
+  const cats = Object.entries(SKILLS);
+  cats.forEach(([name, items], n) => {
+    const col = n % 3, row = Math.floor(n / 3);
+    const sprite = canvasTex(128, 128, (g,w,h) => {
+      g.fillStyle = "#2a1d10"; g.fillRect(0,0,w,h);
+      g.fillStyle = "#ffd45a"; g.font = "bold 11px monospace"; g.fillText(name.toUpperCase(), 6, 18);
+      g.fillStyle = "#ffffff"; g.font = "12px monospace";
+      items.forEach((it,i) => g.fillText("- " + it, 8, 40 + i*14));
+    });
+    const x = S.x + .5 + (col - 1) * 1.4 + .5 - .5;
+    const y = 1.0 + row * 1.0 + .5;
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(1,1,.05), decorMat(0x3a2a1a));
+    frame.position.set(x, y, S.z - .03); scene.add(frame);
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(.86,.86), new THREE.MeshBasicMaterial({map:sprite}));
+    pane.position.set(x, y, S.z - .06); pane.rotation.y = Math.PI; scene.add(pane);
+  });
+
+  // Achievements: lectern book and a red book on top
+  const book = new THREE.Mesh(new THREE.BoxGeometry(.6,.08,.45), decorMat(0x9b1d2a));
+  book.position.set(Ac.x+.5, 1.04, Ac.z+.5); book.rotation.x = -.25; scene.add(book);
+
+  // Pigs (wandering mobs)
+  const pigSpec = [[-6,6],[6,-3],[-3,-16],[8,14]];
+  pigs = pigSpec.map(([x,z]) => {
+    const g = new THREE.Group();
+    const pink = decorMat(0xf4a7b9);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(.9,.8,1.2), pink); body.position.y = .85; g.add(body);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(.6,.6,.6), pink); head.position.set(0,1.1,.75); g.add(head);
+    const snout = new THREE.Mesh(new THREE.BoxGeometry(.3,.2,.1), decorMat(0xe07f95)); snout.position.set(0,1.02,1.08); g.add(snout);
+    for (const [lx,lz] of [[-.3,-.4],[.3,-.4],[-.3,.4],[.3,.4]]){
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(.2,.4,.2), pink); leg.position.set(lx,.2,lz); g.add(leg);
+    }
+    scene.add(g);
+    return {g, x, z, y:0, a:0, t:1, mv:0, hp:10, dead:false};
+  });
+
+  const fa = new Float32Array(120*3);
+  for (let i = 0; i < fa.length; i += 3){ fa[i] = (rnd()-.5)*36; fa[i+1] = .8 + rnd()*4; fa[i+2] = (rnd()-.5)*36; }
+  const fg = new THREE.BufferGeometry();
+  fg.setAttribute("position", new THREE.Float32BufferAttribute(fa, 3));
+  fly = new THREE.Points(fg, new THREE.PointsMaterial({color:0xfff1a0, size:.14, transparent:true, opacity:.9}));
+  scene.add(fly);
+
+  // Mining crack overlay
+  crack = new THREE.Mesh(new THREE.BoxGeometry(1.02,1.02,1.02), new THREE.MeshBasicMaterial({color:0x000000, transparent:true, opacity:0, depthWrite:false}));
+  crack.visible = false; scene.add(crack);
+
+  // Girl character
+  const hm = (w,h,d,m,x,y,z,p) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), m); o.position.set(x,y,z); p.add(o); return o; };
+  const SK = mt(T.skin), HR = mt(T.hair), SH = mt(T.shirt), SKI = mt(T.skirt), PA = mt(T.pants), BO = mt(T.boots);
+  const fOpen = (x,y) => {
+    if ((x===1||x===2||x===5||x===6) && (y===3||y===4)) return y===3 ? ((x===1||x===5) ? "#ffffff" : "#3d6fbf") : "#1d2a4a";
+    if (y===5 && (x===1||x===6)) return "#f5a0a0";
+    if (y===6 && (x===3||x===4)) return "#c0605a";
+    return "#f1c6a0";
+  };
+  const fClosed = (x,y) => {
+    if ((x===1||x===2||x===5||x===6) && y===4) return "#1d2a4a";
+    if (y===5 && (x===1||x===6)) return "#f5a0a0";
+    if (y===6 && (x===3||x===4)) return "#c0605a";
+    return "#f1c6a0";
+  };
+  faceOpen = tex(fOpen, 8); faceClosed = tex(fClosed, 8);
+  faceMat = new THREE.MeshLambertMaterial({map: faceOpen});
+
+  hero = new THREE.Group(); scene.add(hero);
+  hero.position.set(.5, 0, .5);
+  const legPiv = x => { const p = new THREE.Group(); p.position.set(x,.75,0); hero.add(p);
+    hm(.25,.6,.25,PA,0,-.3,0,p); hm(.27,.15,.27,BO,0,-.675,0,p); return p; };
+  legL = legPiv(-.125); legR = legPiv(.125);
+  hm(.5,.75,.25,SH,0,1.125,0,hero);
+  hm(.56,.22,.3,SKI,0,.7,0,hero);
+  const armPiv = x => { const p = new THREE.Group(); p.position.set(x,1.5,0); hero.add(p);
+    hm(.25,.3,.25,SH,0,-.15,0,p); hm(.25,.45,.25,SK,0,-.525,0,p); return p; };
+  armL = armPiv(-.375); armR = armPiv(.375);
+  head = new THREE.Group(); head.position.set(0,1.75,0); hero.add(head);
+  head.add(new THREE.Mesh(new THREE.BoxGeometry(.5,.5,.5), [SK, SK, HR, SK, faceMat, SK]));
+  hm(.54,.1,.54,HR,0,.27,0,head);
+  hm(.52,.12,.1,HR,0,.19,.23,head);
+  hm(.52,.62,.12,HR,0,-.12,-.23,head);
+  hm(.1,.5,.46,HR,-.28,-.08,0,head);
+  hm(.1,.5,.46,HR,.28,-.08,0,head);
+
+  rebuild(); renderHUD();
+}
+
+/* ---------- Per-frame update ---------- */
+function pigAlongRay(){
+  const e = hero.position, cp = Math.cos(ST.pitch), sp = Math.sin(ST.pitch);
+  const fx = -Math.sin(ST.yaw)*cp, fy = -sp, fz = -Math.cos(ST.yaw)*cp;
+  for (let t = .5; t < 3; t += .1){
+    const x = e.x + fx*t, y = e.y + 1.5 + fy*t, z = e.z + fz*t;
+    for (const pg of pigs) if (!pg.dead && Math.hypot(x - pg.x, y - (pg.y + .7), z - pg.z) < .8) return pg;
+  }
+  return null;
+}
+function hitPig(pg){
+  pg.hp -= 5;
+  if (pg.hp > 0){ SFX.pigHurt(); return; }
+  pg.dead = true; pg.g.visible = false; SFX.pigDie();
+  INV.porkchop = (INV.porkchop || 0) + 1; renderHUD();
+  toast("Pig killed", "+1 Raw Porkchop");
+  setTimeout(() => {
+    pg.x = (Math.random() - .5) * 28; pg.z = (Math.random() - .5) * 28; pg.y = 0;
+    pg.hp = 10; pg.dead = false; pg.g.visible = true;
+  }, 20000);
+}
+function update(dt, t){
+  // Day / night cycle (sun sets and rises, sky and light shift)
+  ST.time += dt;
+  const th = ((ST.time / DAY) + .2) % 1 * Math.PI * 2;
+  const sy = Math.sin(th), cx = Math.cos(th);
+  const day = Math.min(1, Math.max(0, (sy + .1) / .3));
+  scene.background.setRGB(0.05 + .6*day, 0.08 + .7*day, 0.2 + .6*day);
+  scene.fog.color.copy(scene.background);
+  amb.intensity = .3 + .35*day;
+  sunL.intensity = .15 + .6*day;
+  const sunDir = new THREE.Vector3(cx*.6, sy, .35).normalize();
+  const hp = hero.position;
+  sunL.position.copy(hp).addScaledVector(sunDir, 30);
+  sunM.position.copy(hp).addScaledVector(sunDir, 90);
+  moonM.position.copy(hp).addScaledVector(sunDir, -90);
+
+  // Movement (sprint with Shift, walk otherwise)
+  let ix = 0, iy = 0;
+  if (!ST.panel){
+    ix = k("KeyD") + k("ArrowRight") - k("KeyA") - k("ArrowLeft") + ST.joy.x;
+    iy = k("KeyW") + k("ArrowUp") - k("KeyS") - k("ArrowDown") + ST.joy.y;
+  }
+  const m0 = Math.hypot(ix, iy); if (m0 > 1){ ix /= m0; iy /= m0; }
+  const sn = Math.sin(ST.yaw), cs = Math.cos(ST.yaw);
+  const dx = cs*ix - sn*iy, dz = -sn*ix - cs*iy;
+  const moving = Math.hypot(dx, dz) > .05;
+  if (moving && ST.ground){
+    ST.sd = (ST.sd || 0) + dt * ((k("ShiftLeft") || k("ShiftRight")) ? 6 : 4.3);
+    if (ST.sd > 2.4){ ST.sd = 0; SFX.step(); }
+  }
+  const speed = (k("ShiftLeft") || k("ShiftRight")) ? 6 : 4.3;
+  const p = hero.position;
+  if (moving){
+    const n = Math.hypot(dx, dz), ux = dx/n, uz = dz/n;
+    const nx = p.x + ux*speed*dt, nz = p.z + uz*speed*dt;
+    if (!blocked(nx, p.z, p.y)) p.x = nx;
+    if (!blocked(p.x, nz, p.y)) p.z = nz;
+    let diff = Math.atan2(ux, uz) - hero.rotation.y;
+    diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+    hero.rotation.y += diff * Math.min(1, dt*10);
+  }
+  // Jump and gravity
+  if (ST.ground && (keys["Space"] || ST.jumpReq) && !ST.panel){ ST.vy = 9; SFX.jump(); }
+  ST.jumpReq = false;
+  ST.vy -= 30*dt;
+  p.y += ST.vy*dt;
+  const g = topAt(p.x, p.z, p.y);
+  if (ST.vy <= 0 && p.y <= g + .6){ p.y = g; ST.vy = 0; ST.ground = true; } else ST.ground = false;
+  if (p.y < -25){ p.set(.5, 4, .5); ST.vy = 0; }
+
+  // Mining: hold left mouse / Mine button
+  ST.atk = Math.max(0, (ST.atk || 0) - dt);
+  const pig = (ST.lmb && !ST.panel) ? pigAlongRay() : null;
+  if (pig && ST.atk <= 0){ hitPig(pig); ST.atk = .45; }
+  const tgt = (ST.lmb && !ST.panel && !pig) ? ray() : null;
+  if (tgt && tgt.hit){
+    const kk = cellKey(...tgt.hit);
+    if (ST.mkey !== kk){ ST.mkey = kk; ST.mprog = 0; }
+    const type = VOX.get(kk)[3];
+    ST.mprog += dt / (HARD[type] || .6);
+    crack.visible = true; crack.position.set(tgt.hit[0]+.5, tgt.hit[1]+.5, tgt.hit[2]+.5);
+    crack.material.opacity = Math.min(.5, ST.mprog*.5);
+    if (ST.mprog >= 1){ breakBlock(tgt.hit); ST.mkey = null; ST.mprog = 0; crack.visible = false; }
+  } else { ST.mkey = null; ST.mprog = 0; crack.visible = false; }
+
+  // Walk cycle, idle sway, blink
+  const ease = Math.min(1, dt*8);
+  if (moving) ST.phase += dt*10;
+  legL.rotation.x = moving ? Math.sin(ST.phase)*.8 : legL.rotation.x*(1-ease);
+  legR.rotation.x = moving ? -Math.sin(ST.phase)*.8 : legR.rotation.x*(1-ease);
+  armL.rotation.x = moving ? -Math.sin(ST.phase)*.6 : armL.rotation.x*(1-ease);
+  armR.rotation.x = moving ? Math.sin(ST.phase)*.6 : armR.rotation.x*(1-ease);
+  head.rotation.y = Math.sin(t*.5)*.15;
+  if (t > ST.blinkAt){ ST.blinkEnd = t + .15; ST.blinkAt = t + 2 + Math.random()*3; }
+  const closed = t < ST.blinkEnd;
+  if (closed !== ST.lc){ faceMat.map = closed ? faceClosed : faceOpen; faceMat.needsUpdate = true; ST.lc = closed; }
+
+  // Pigs wander
+  for (const pg of pigs){
+    if (pg.dead) continue;
+    pg.t -= dt;
+    if (pg.t <= 0){ pg.a = Math.random()*Math.PI*2; pg.t = 2 + Math.random()*3; pg.mv = Math.random() < .6 ? 1 : 0; }
+    if (pg.mv){
+      const nx = pg.x + Math.sin(pg.a)*.9*dt, nz = pg.z + Math.cos(pg.a)*.9*dt;
+      if (!blocked(nx, nz, pg.y)){ pg.x = nx; pg.z = nz; } else pg.t = 0;
+    }
+    pg.y = topAt(pg.x, pg.z, pg.y);
+    pg.g.position.set(pg.x, pg.y, pg.z);
+    pg.g.rotation.y = pg.a;
+  }
+
+  // Third-person camera, blocked by voxels
+  const tx = p.x, ty = p.y + 1.5, tz = p.z;
+  const cp = Math.cos(ST.pitch), spi = Math.sin(ST.pitch);
+  const ox = Math.sin(ST.yaw)*cp, oy = spi, oz = Math.cos(ST.yaw)*cp;
+  let d = ST.dist;
+  for (let i = 1; i <= 10; i++){
+    const px = tx + ox*d*i/10, py = ty + oy*d*i/10, pz = tz + oz*d*i/10;
+    if (solid(Math.floor(px), Math.floor(py), Math.floor(pz))){ d = Math.max(1.2, d*(i-1)/10); break; }
+  }
+  const want = new THREE.Vector3(tx + ox*d, Math.max(.5, ty + oy*d), tz + oz*d);
+  cam.position.lerp(want, 1 - Math.exp(-dt*8));
+  cam.lookAt(tx, ty, tz);
+
+  // Prompts, advancement toasts
+  const z = nearZone();
+  const pr = $("#prompt");
+  if (!ST.panel && z){ pr.hidden = false; pr.textContent = `${z.label} — Press E to explore`; }
+  else pr.hidden = true;
+  $("#ebtn") && ($("#ebtn").hidden = true);
+  for (const zn of ZONES){
+    if (!ST.visited.has(zn.id) && Math.hypot(p.x-(zn.x+.5), p.z-(zn.z+.5)) < 4){
+      ST.visited.add(zn.id); toast(ZTOAST[zn.id][0], ZTOAST[zn.id][1]); SFX.chime();
+    }
+  }
+  fly.rotation.y += dt*.05;
+  fly.position.y = Math.sin(t*.8)*.25;
+}
+
+try {
+  renderer = new THREE.WebGLRenderer({canvas: $("#c"), antialias: false});
+} catch (e) {
+  renderer = null;
+  document.body.classList.add("nofx");
+}
+
+if (renderer){
+  init3D();
+  ST.dist = innerWidth < 700 ? 8 : 6.5;
+  const clock = new THREE.Clock();
+  const canvas = $("#c");
+  canvas.addEventListener("contextmenu", e => e.preventDefault());
+  canvas.addEventListener("pointerdown", e => {
+    if (ST.panel) return;
+    if (e.button === 2){ placeBlock(); return; }
+    if (e.button === 0){
+      ST.lmb = true;
+      ST.drag = {x:e.clientX, y:e.clientY};
+      if (!TOUCH && !document.pointerLockElement) canvas.requestPointerLock && canvas.requestPointerLock();
+    }
+  });
+  addEventListener("pointerup", () => { ST.drag = null; ST.lmb = false; });
+  addEventListener("pointermove", e => {
+    if (ST.panel) return;
+    if (document.pointerLockElement === canvas){ look(e.movementX, e.movementY, .0025); }
+    else if (ST.drag){ look(e.clientX - ST.drag.x, e.clientY - ST.drag.y, .006); ST.drag = {x:e.clientX, y:e.clientY}; }
+  });
+  function look(dx, dy, s){
+    ST.yaw -= dx*s;
+    ST.pitch = Math.min(1.2, Math.max(.1, ST.pitch - dy*s));
+  }
+  addEventListener("resize", () => {
+    renderer.setSize(innerWidth, innerHeight);
+    cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix();
+  });
+  (function frame(){
+    requestAnimationFrame(frame);
+    update(Math.min(clock.getDelta(), .05), clock.elapsedTime);
+    renderer.render(scene, cam);
+  })();
+}
+</script>
+</body>
+</html>
