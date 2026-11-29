@@ -4,7 +4,7 @@ A playable, Minecraft-inspired 3D portfolio. Walk around a blocky world, mine an
 <img width="1917" height="817" alt="Screenshot 2026-11-29 143413" src="https://github.com/user-attachments/assets/1a46f6d8-1adf-4524-b9cb-c0b157fa0d67" />
 
 
-**Live demo:**[ https://claude.ai/artifact/9H4Dk2ZVUzfmWug6gCX46Z](https://minecraftportfolio-phi.vercel.app/)
+**Live demo:**(https://minecraftportfolio-phi.vercel.app/)
 
 
 ## Features
