@@ -140,7 +140,7 @@ const HOT = ["planks","cobble","stone","dirt","log","leaves","books","lantern","
 const INV = {planks:16,cobble:16,stone:8,dirt:8,log:8,leaves:0,books:0,lantern:0,gold:0,iron:0,chest:0,grass:0,porkchop:0};
 const NAME = {planks:"Planks",cobble:"Cobblestone",stone:"Stone",dirt:"Dirt",log:"Oak Log",leaves:"Leaves",books:"Bookshelf",lantern:"Lantern",gold:"Gold Block",iron:"Iron Block",chest:"Chest",grass:"Grass",porkchop:"Raw Porkchop"};
 const COL = {planks:"#b08451",cobble:"#7d7d7d",stone:"#8a8a8a",dirt:"#8b5a2b",log:"#6b4a2e",leaves:"#2f7a2a",books:"#8b1e2a",lantern:"#ffd45a",gold:"#f5d64a"};
-const HARD = {leaves:.2,dirt:.4,grass:.4,lantern:.4,planks:.6,books:.6,gold:.7,chest:.6,log:.8,stone:.9,cobble:.9,iron:1.2};
+const HARD = {bedrock:Infinity,leaves:.2,dirt:.4,grass:.4,lantern:.4,planks:.6,books:.6,gold:.7,chest:.6,log:.8,stone:.9,cobble:.9,iron:1.2};
 const RECIPES = [
   {label:"4 Planks ← 1 Oak Log", need:{log:1}, out:"planks", n:4},
   {label:"Bookshelf ← 6 Planks", need:{planks:6}, out:"books", n:1},
@@ -472,7 +472,7 @@ function init3D(){
     log: [mt(T.log), mt(T.log), mt(T.rings), mt(T.rings), mt(T.log), mt(T.log)],
     leaves: mt(T.leaves), gold: mt(T.gold), iron: mt(T.iron),
     books: [mt(T.books), mt(T.books), pl, pl, mt(T.books), mt(T.books)],
-    chest: mt(T.chest), lantern: mg(T.gold)
+    chest: mt(T.chest), lantern: mg(T.gold), bedrock: mt(T.cobble)
   };
 
   // Ground and paths
@@ -483,8 +483,10 @@ function init3D(){
     for (let i = 0; i <= n; i++) pathSet.add(key2(Math.round(z.x*i/n), Math.round(z.z*i/n)));
   }
   for (let dx=-2; dx<=2; dx++) for (let dz=-2; dz<=2; dz++) if (dx*dx+dz*dz <= 4) pathSet.add(key2(dx,dz));
-  for (let i=-20; i<20; i++) for (let kk=-20; kk<20; kk++)
+  for (let i=-20; i<20; i++) for (let kk=-20; kk<20; kk++){
+    VOX.set(cellKey(i,-2,kk), [i,-2,kk,"bedrock"]);
     VOX.set(cellKey(i,-1,kk), [i,-1,kk, pathSet.has(key2(i,kk)) ? "cobble" : "grass"]);
+  }
 
   // Zone structures (blocks are breakable and solid)
   const put = (z, dx, dy, dz, type) => VOX.set(cellKey(z.x+dx, dy, z.z+dz), [z.x+dx, dy, z.z+dz, type]);
